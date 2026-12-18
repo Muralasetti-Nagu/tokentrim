@@ -13,3 +13,10 @@
 **Learned:** Batch discount is not same for all providers. DeepSeek has no batch discount and xAI gives only 20%, so I kept batchDiscount per provider instead of hardcoding 50%. Also Mistral Small 4 has no published cached rate, so I kept it null instead of guessing.
 **Stuck on:** Vitest install failed because of @types/node version conflict. Fixed by upgrading @types/node to v22 along with vitest install.
 **Tomorrow:** Build the input form and results page using this engine, and confirm each price on the official pricing pages.
+
+## Day 3 — 2026-12-18
+**Hours worked:** 1
+**Shipped today:** Built the workload form with provider and model dropdowns, number inputs and percentage sliders. Built results panel with current cost, optimised cost, savings and a bar chart for each lever. Wired both in page.tsx so results update live while typing. Default example shows $700 to $346.65, saving $353.35 which matched my hand calculation. Also added PRICING_SOURCES.md with official source links and assumptions for all 6 providers.
+**Learned:** State should live in the parent page because form and results are siblings. Form edits the workload, results only read it and call the engine. Also provider change must reset the model, otherwise engine gets a model from wrong provider.
+**Stuck on:** Input text was white on white cards and almost invisible. Reason was dark mode giving white default text, but my cards are white. Fixed by giving inputs and results panel explicit dark text colour.
+**Tomorrow:** Plain-English input using LLM with manual fallback, and email lead capture with backend.
