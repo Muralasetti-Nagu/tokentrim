@@ -1,14 +1,53 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import WorkloadForm from "@/components/WorkloadForm";
+import ResultsPanel from "@/components/ResultsPanel";
+import { runEngine, type WorkloadInput } from "@/lib/engine";
+
+const DEFAULT_WORKLOAD: WorkloadInput = {
+  providerId: "openai",
+  modelId: "gpt-6.2-sol",
+  monthlyRequests: 100_000,
+  avgInputTokens: 1_000,
+  avgOutputTokens: 500,
+  cacheablePct: 40,
+  batchEligiblePct: 30,
+  downgradeEligiblePct: 50,
+  routingEligiblePct: 20,
+  committedCapacity: false,
+};
+
 export default function Home() {
+  const [workload, setWorkload] = useState<WorkloadInput>(DEFAULT_WORKLOAD);
+  const result = useMemo(() => runEngine(workload), [workload]);
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-      <h1 className="text-5xl font-bold tracking-tight">TokenTrim</h1>
-      <p className="max-w-xl text-lg text-neutral-600">
-        Find out how much your team is overpaying for LLM APIs — and exactly
-        which model, caching, and batching changes would cut the bill.
-      </p>
-      <p className="text-sm text-neutral-400">
-        Free tool by Meterline. No login. Results in two minutes.
-      </p>
+    <main className="mx-auto max-w-6xl px-4 py-10">
+      <header className="mb-10 text-center">
+        <h1 className="text-4xl font-bold tracking-tight">
+          See how much your LLM bill overpays
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-gray-300">
+          Enter your workload and TokenTrim shows what downgrade, caching,
+          batch, routing, and committed capacity would save — with the math
+          shown, lever by lever.
+        </p>
+      </header>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-5 text-sm font-semibold text-gray-700">Your workload</h2>
+          <WorkloadForm value={workload} onChange={setWorkload} />
+        </section>
+
+        <ResultsPanel workload={workload} result={result} />
+      </div>
+
+      <footer className="mt-10 text-center text-xs text-gray-400">
+        Prices are a December 2026 snapshot from official provider pricing
+        pages. Estimates only — your actual bill depends on your traffic.
+      </footer>
     </main>
   );
 }
