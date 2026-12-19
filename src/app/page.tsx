@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import WorkloadForm from "@/components/WorkloadForm";
 import ResultsPanel from "@/components/ResultsPanel";
+import IntakeBox from "@/components/IntakeBox";
+import LeadCapture from "@/components/LeadCapture";
 import { runEngine, type WorkloadInput } from "@/lib/engine";
 
 const DEFAULT_WORKLOAD: WorkloadInput = {
@@ -35,6 +37,10 @@ export default function Home() {
         </p>
       </header>
 
+      <div className="mb-8">
+        <IntakeBox onParsed={setWorkload} />
+      </div>
+
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="mb-5 text-sm font-semibold text-gray-700">Your workload</h2>
@@ -42,6 +48,14 @@ export default function Home() {
         </section>
 
         <ResultsPanel workload={workload} result={result} />
+      </div>
+
+      <div className="mt-8">
+      <LeadCapture
+        current={result.baselineMonthlyCost}
+        optimised={result.finalMonthlyCost}
+        saving={result.totalSaving}
+        />
       </div>
 
       <footer className="mt-10 text-center text-xs text-gray-400">
